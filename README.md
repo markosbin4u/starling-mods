@@ -4,6 +4,8 @@ Open-source `.smod` mods for **Starling 0.9.3** (Minecraft Java 26.3, Android AR
 
 Made by **youcef_dev** (`markosbin4u`). Free to use, MIT license.
 
+**Download the ready `.smod` files:** https://github.com/markosbin4u/starling-mods/releases/latest
+
 | Mod | Version | What it does | Files |
 | --- | --- | --- | --- |
 | **Idle Gardens** | 0.2.1 | Crops and furnaces keep working while you are away. Come back to grown crops and smelted items. | [idle-gardens/](idle-gardens/) |
@@ -11,7 +13,7 @@ Made by **youcef_dev** (`markosbin4u`). Free to use, MIT license.
 
 ## Install on Android
 
-1. Download the `.smod` file from the mod's folder and open it with **Starling**.
+1. Download `idle_gardens.smod` or `footprints.smod` from the release page and open it with **Starling**.
 2. Go to **Options > Mods**, enable the mod, tap **Compile** and wait (Android ARM64 + internet required).
 3. Restart the game. Run **Compile** again after every Starling update.
 
@@ -38,9 +40,9 @@ Folder: [`footprints/`](footprints/) · Package: `footprints.smod` · Guide: [En
 
 ## Build
 
-Each mod folder holds its full source: `Cargo.toml`, `sunrise-mod.toml`, `src/`, `assets/`, `icon.png`, `README.md`, and the packaged `.smod`.
+Each mod folder holds its full source: `Cargo.toml`, `sunrise-mod.toml`, `src/`, `assets/`, `icon.png`, `README.md`.
 
-The `.smod` is installed and compiled on the phone by Starling's **Compile** button against the Starling APK.
+Every push to `main` runs the `Build .smod` workflow, which packages the folders into `.smod` files and attaches them to the release. The `.smod` is installed and compiled on the phone by Starling's **Compile** button against the Starling APK.
 
 ## License
 
