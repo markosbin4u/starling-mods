@@ -1,0 +1,56 @@
+name: Build .smod
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'idle-gardens/**'
+      - 'footprints/**'
+      - '.github/workflows/build-smod.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package .smod files
+        run: |
+          python3 - <<'EOF'
+          import os, zipfile
+          os.makedirs('dist', exist_ok=True)
+          def pack(folder, out):
+              with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+                  for name in sorted(os.listdir(folder)):
+                      if name in ('logo.jpg', '.DS_Store'):
+                          continue
+                      p = os.path.join(folder, name)
+                      if os.path.isdir(p):
+                          for root, _, files in os.walk(p):
+                              for f in sorted(files):
+                                  fp = os.path.join(root, f)
+                                  z.write(fp, os.path.relpath(fp, folder))
+                      else:
+                          z.write(p, name)
+          pack('idle-gardens', 'dist/idle_gardens.smod')
+          pack('footprints', 'dist/footprints.smod')
+          EOF
+          ls -la dist
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mods
+          name: Starling Mods
+          body: |
+            Ready to install `.smod` files for Starling 0.9.3 (Android ARM64, Minecraft Java 26.3).
+
+            - `idle_gardens.smod` - Idle Gardens v0.2.1
+            - `footprints.smod` - Footprints v0.3.0
+
+            Open a file with Starling, then Options > Mods, enable it, tap Compile and restart the game.
+          files: dist/*.smod
