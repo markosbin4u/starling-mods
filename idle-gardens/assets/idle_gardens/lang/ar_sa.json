@@ -1,0 +1,9 @@
+{
+  "idle_gardens.settings.category": "حدائق الخمول",
+  "idle_gardens.settings.enabled": "تقدّم الغياب",
+  "idle_gardens.settings.enabled.tooltip": "تقديم المحاصيل المزروعة والأفران المحمّلة حسب الوقت الحقيقي أثناء غيابك.",
+  "idle_gardens.settings.language": "اللغة",
+  "idle_gardens.settings.language.tooltip": "لغة شاشة حدائق الخمول.",
+  "idle_gardens.lang.en": "English",
+  "idle_gardens.lang.ar": "العربية"
+}
