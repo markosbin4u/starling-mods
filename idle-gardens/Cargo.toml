@@ -1,0 +1,8 @@
+[package]
+name = "mod-idle_gardens"
+version = "0.2.1"
+edition = "2024"
+
+[dependencies]
+# Fetched into .sunrise/sdk/ by `cargo sunrise-mod`; Compile v2 swaps in the game's own API crate.
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
