@@ -1,0 +1,9 @@
+{
+  "idle_gardens.settings.category": "Idle Gardens",
+  "idle_gardens.settings.enabled": "Idle progress",
+  "idle_gardens.settings.enabled.tooltip": "Advance planted crops and loaded furnaces by real time while you are away.",
+  "idle_gardens.settings.language": "Language",
+  "idle_gardens.settings.language.tooltip": "Language of the Idle Gardens screen.",
+  "idle_gardens.lang.en": "English",
+  "idle_gardens.lang.ar": "العربية"
+}
