@@ -1,0 +1,18 @@
+id = "idle_gardens"
+name = "Idle Gardens"
+version = "0.2.1"
+description = "Offline progress for your farm and furnaces: crops and furnaces advance by real time while you are away, and furnace output includes every item it could smelt plus its XP."
+authors = ["markosbin4u", "youcef_dev"]
+license = "MIT"
+homepage = "https://github.com/markosbin4u/Mod-starling-"
+issues = "https://github.com/markosbin4u/Mod-starling-/issues"
+side = "both"
+
+# Pinned to Starling v0.9.3 (v0.9.3).
+# Starling's Compile builds this against the exact Starling APK on the phone.
+api = "0.2"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+sunrise = "e8f7d1528fd3384287110e52b62f770e0bae0df6"
